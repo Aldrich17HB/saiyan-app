@@ -13,7 +13,7 @@
 <style>
 /*
   SAIYAN · sistema visual
-  Concepto: scouter y cámara de gravedad. Azul profundo y grafito azulado de base, plata para texto
+  Concepto: scouter y cámara de gravedad. Negro y grafito de base, plata para texto
   secundario y UN solo color de energía, el verde eléctrico. Sin naranja.
   Las líneas finas separan; las tarjetas se reservan para lo que se opera (la serie).
 */
@@ -55,8 +55,8 @@ body {
   line-height: 1.4;
   padding-bottom: calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom, 0px));
   background-image:
-    repeating-conic-gradient(from 0deg at 50% -12%, rgba(61, 255, 139, 0.035) 0 1.4deg, transparent 1.4deg 7deg),
-    radial-gradient(ellipse 90% 40% at 50% -10%, rgba(61, 255, 139, 0.10), transparent 70%);
+    repeating-conic-gradient(from 0deg at 50% -12%, rgba(61, 255, 139, 0.04) 0 1.4deg, transparent 1.4deg 7deg),
+    radial-gradient(ellipse 90% 40% at 50% -10%, rgba(61, 255, 139, 0.12), transparent 70%);
   background-repeat: no-repeat;
 }
 
@@ -170,7 +170,7 @@ button {
   padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: max(8px, env(safe-area-inset-left, 0px));
   padding-right: max(8px, env(safe-area-inset-right, 0px));
-  background: rgba(6, 21, 43, 0.96);
+  background: rgba(6, 8, 10, 0.96);
   border-top: 1px solid var(--line);
 }
 .tab {
@@ -4496,17 +4496,15 @@ button {
     );
   }
   async function registerOffline() {
-      if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
-      try {
-        const regs = await navigator.serviceWorker.getRegistrations();
-        for (const reg of regs) {
-          const urls = [reg.active, reg.waiting, reg.installing].filter(Boolean).map(w => w.scriptURL);
-          if (urls.some(u => /service-worker\.js/.test(u))) await reg.unregister();
-        }
-        await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
-      } catch (_) {}
-    } catch (_) {
-    }
+    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const reg of regs) {
+        const scripts = [reg.active, reg.waiting, reg.installing].filter(Boolean).map(w => w.scriptURL);
+        if (scripts.some(u => /service-worker\.js/.test(u))) await reg.unregister();
+      }
+      await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+    } catch (_) {}
   }
   async function start() {
     const view = document.getElementById("view");
@@ -4535,6 +4533,6 @@ button {
   start();
 })();
 </script>
-
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
