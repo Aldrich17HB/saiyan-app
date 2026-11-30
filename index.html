@@ -6,12 +6,8 @@
 <title>SAIYAN</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#06080a">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SAIYAN">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzA2MDgwYSIvPjxwYXRoIGQ9Ik0yNTYgNDBsNDAgMTEwIDEwMC03MC0zMCAxMjAgMTIwLTIwLTExMCAxMTAtNTAgMTQwLTYwLTEyMC02MCAxMjAtNTAtMTQwTDIyIDI0MGwxMjAgMjAtMzAtMTIwIDEwMCA3MHoiIGZpbGw9IiMzZGZmOGIiLz48L3N2Zz4K">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -2659,16 +2655,6 @@ button {
       h("p", { class: "muted" }, lit >= 7 ? "\xA1Las siete! Shenlong te concede un descanso." : `${lit} de 7. Cada sesi\xF3n guardada re\xFAne una esfera.`)
     );
   }
-  function transformationSilhouette(index) {
-    const img = document.createElement("img");
-    img.src = `assets/goku-${index}.webp`;
-    img.alt = "";
-    img.className = "transform-figure transform-figure-" + index;
-    img.setAttribute("aria-hidden", "true");
-    img.loading = "eager";
-    return img;
-  }
-
   async function render(root) {
     const d = await load();
     const lvl = levelFromXp(d.xp);
@@ -2697,7 +2683,7 @@ button {
             const displayNames = ["Goku Base", "Goku Super Saiyajin 1", "Goku Super Saiyajin 2", "Goku Super Saiyajin 3", "Goku Super Saiyajin 4", "Goku Dios", "Goku Blue", "Goku Blue Kaioken", "Goku Señal del Ultra Instinto", "Goku Ultra Instinto"];
             const displayHints = ["Estado base", "Poder Saiyajin", "Energía eléctrica", "Poder máximo dorado", "Super Saiyajin 4", "Ki divino", "Ki divino azul", "Blue con Kaioken", "Ultra Instinto incompleto", "Ultra Instinto dominado"];
             const current = d.strength.transformation && d.strength.transformation.name === x.name;
-            return h("article", { class: "transformation-card" + (current ? " is-current" : "") }, transformationSilhouette(i), h("div", { class: "transformation-card-text" }, h("strong", null, displayNames[i]), h("small", null, displayHints[i]), current ? h("span", { class: "current-transform-tag" }, "ACTUAL") : null));
+            return h("article", { class: "transformation-card" + (current ? " is-current" : "") }, h("div", { class: "transformation-card-text" }, h("strong", null, displayNames[i]), h("small", null, displayHints[i]), current ? h("span", { class: "current-transform-tag" }, "ACTUAL") : null));
           }))
         ),
         scouter(d.weekVolumeKg),
@@ -4543,5 +4529,6 @@ button {
   start();
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
