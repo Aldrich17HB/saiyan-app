@@ -1518,9 +1518,9 @@ button {
 
 /* Evolución Saiyan: ilustraciones anime en tarjetas de dos columnas */
 .transformation-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-.transformation-card { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 5px; min-height: 205px; padding: 8px 7px 10px; border-radius: 10px; background: radial-gradient(ellipse at 50% 42%,rgba(38,54,61,.32),transparent 72%),linear-gradient(160deg,#11191e,#080b0e 78%); }
+.transformation-card { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 5px; min-height: 235px; padding: 8px 7px 10px; border-radius: 10px; background: radial-gradient(ellipse at 50% 42%,rgba(38,54,61,.32),transparent 72%),linear-gradient(160deg,#11191e,#080b0e 78%); }
 .transformation-card.is-current { border-color: var(--volt); box-shadow: 0 0 0 1px var(--volt), inset 0 0 22px var(--volt-glow), 0 0 18px var(--volt-glow); }
-.transform-figure { display: block; width: 100%; height: 150px; object-fit: contain; object-position: center bottom; overflow: visible; filter: drop-shadow(0 0 7px rgba(100,190,255,.12)); }
+.transform-figure { display: block; width: 100%; height: 180px; object-fit: contain; object-position: center bottom; overflow: visible; filter: drop-shadow(0 0 7px rgba(100,190,255,.12)); }
 .transformation-card-text { gap: 5px; min-height: 42px; text-align: center; justify-items: center; }
 .transformation-card-text strong { font-size: clamp(11px,3.2vw,14px); line-height: 1.08; overflow-wrap: anywhere; }
 .transformation-card-text small { font-size: 10px; }
@@ -2683,7 +2683,7 @@ button {
             const displayNames = ["Goku Base", "Goku Super Saiyajin 1", "Goku Super Saiyajin 2", "Goku Super Saiyajin 3", "Goku Super Saiyajin 4", "Goku Dios", "Goku Blue", "Goku Blue Kaioken", "Goku Señal del Ultra Instinto", "Goku Ultra Instinto"];
             const displayHints = ["Estado base", "Poder Saiyajin", "Energía eléctrica", "Poder máximo dorado", "Super Saiyajin 4", "Ki divino", "Ki divino azul", "Blue con Kaioken", "Ultra Instinto incompleto", "Ultra Instinto dominado"];
             const current = d.strength.transformation && d.strength.transformation.name === x.name;
-            return h("article", { class: "transformation-card" + (current ? " is-current" : "") }, h("div", { class: "transformation-card-text" }, h("strong", null, displayNames[i]), h("small", null, displayHints[i]), current ? h("span", { class: "current-transform-tag" }, "ACTUAL") : null));
+            return h("article", { class: "transformation-card" + (current ? " is-current" : "") }, h("img", { class: "transform-figure", src: `./assets/evolution/goku-${i}.png`, alt: displayNames[i], loading: "lazy" }), h("div", { class: "transformation-card-text" }, h("strong", null, displayNames[i]), h("small", null, displayHints[i]), current ? h("span", { class: "current-transform-tag" }, "ACTUAL") : null));
           }))
         ),
         scouter(d.weekVolumeKg),
