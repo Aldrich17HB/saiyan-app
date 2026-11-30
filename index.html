@@ -4496,9 +4496,15 @@ button {
     );
   }
   async function registerOffline() {
-    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
-    try {
-      await navigator.serviceWorker.register("service-worker.js");
+      if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+      try {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        for (const reg of regs) {
+          const urls = [reg.active, reg.waiting, reg.installing].filter(Boolean).map(w => w.scriptURL);
+          if (urls.some(u => /service-worker\.js/.test(u))) await reg.unregister();
+        }
+        await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+      } catch (_) {}
     } catch (_) {
     }
   }
@@ -4529,6 +4535,6 @@ button {
   start();
 })();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+
 </body>
 </html>
